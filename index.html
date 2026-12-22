@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treino V-Taper</title>
+<meta name="claude:search" content="Planilha de treino de hipertrofia para consultar no celular durante o treino na academia. Abas por dia da semana (push, pull, pernas, upper A e B), marcação de séries, campo de carga e cronômetro de descanso. Visual limpo e grande, lembra um app de treino.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#eceff2;--card:#fff;--ink:#101418;--mut:#5b6670;--line:#d5dbe1;--acc:#2457f5;--accfg:#fff;--ok:#0f7a55;--warn:#a85a00;--warnbg:#fff1dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1014;--card:#171c22;--ink:#eef1f4;--mut:#98a3ae;--line:#2a323b;--acc:#6b93ff;--accfg:#0d1014;--ok:#43c996;--warn:#f0b35a;--warnbg:#2c2112}}
+:root[data-theme="dark"]{--bg:#0d1014;--card:#171c22;--ink:#eef1f4;--mut:#98a3ae;--line:#2a323b;--acc:#6b93ff;--accfg:#0d1014;--ok:#43c996;--warn:#f0b35a;--warnbg:#2c2112}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow Semi Condensed",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px;line-height:1.35;padding-bottom:110px}
+main{max-width:560px;margin:0 auto;padding:0 14px}
+header{padding:18px 0 6px}
+h1{font-size:28px;line-height:1.1;margin:0;font-weight:700}
+.sub{color:var(--mut);margin:4px 0 0;font-size:16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;margin:0 -14px;padding-left:14px;padding-right:14px}
+nav button{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 0;font:inherit;font-weight:600;cursor:pointer}
+nav button small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+nav button[aria-selected="true"] small{color:var(--accfg);opacity:.85}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.goal{margin:6px 0 12px;color:var(--mut);font-size:16px}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:16px;font-weight:600}
+.ex{background:var(--card);border-radius:16px;padding:14px;margin:0 0 12px;border:2px solid transparent}
+.ex.done{border-color:var(--ok)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-size:21px;font-weight:700;line-height:1.15;margin:0}
+.badge{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid var(--acc);color:var(--acc);border-radius:99px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.big{font-size:30px;font-weight:700;line-height:1;white-space:nowrap;text-align:right}
+.big small{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:3px}
+.tip{color:var(--mut);margin:6px 0 10px;font-size:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.set{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.set[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.foot{display:flex;gap:10px;margin-top:10px;align-items:center}
+.rest{flex:1;height:46px;border-radius:12px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+.kg{display:flex;align-items:center;gap:6px;color:var(--mut);font-weight:600}
+.kg input{width:84px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;font-weight:700;text-align:center}
+details{background:var(--card);border-radius:16px;padding:12px 14px;margin:16px 0}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;font-size:16px}
+.reset{display:block;margin:6px auto 0;background:none;border:none;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;padding:12px}
+#timer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;gap:12px;z-index:9}
+#timer.on{display:flex}
+#timer b{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+#timer span{font-size:15px;opacity:.8}
+#timer button{border:2px solid currentColor;background:none;color:inherit;border-radius:12px;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}
+#timer.end{background:var(--ok);color:#fff}
+@media (prefers-reduced-motion:no-preference){.set{transition:background .15s}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Treino V-Taper</h1>
+<p class="sub">4 upper, 1 lower. Segunda a sexta.</p>
+</header>
+<nav id="tabs" role="tablist" aria-label="Dia do treino"></nav>
+<p class="goal" id="goal"></p>
+<div id="alert"></div>
+<section id="list"></section>
+<details>
+<summary>Como progredir</summary>
+<p>Mantenha a carga até chegar ao teto das repetições (ex.: 12 limpas) em todas as séries. Na próxima sessão, some 2 a 5 kg e volte ao início da faixa (ex.: 8).</p>
+<p>RIR 0–1 nos isoladores e RIR 1–2 nos compostos. Nos exercícios com (Alongamento), faça pausa de 1 a 2 s no ponto de maior estiramento.</p>
+<p>A cada 6 a 8 semanas, uma semana de deload com metade das séries.</p>
+</details>
+<button class="reset" id="reset">Limpar marcações deste dia</button>
+</main>
+<div id="timer" role="timer" aria-live="off"><div><b id="tt">0:00</b><br><span id="tl">Descanso</span></div><button id="tx">Parar</button></div>
+<script>
+var D=[
+{k:"seg",n:"Seg",t:"Push",g:"Ombro lateral, peitoral superior e tríceps. Comece pelo que é prioridade.",e:[
+["Elevação lateral com halteres",4,"10–15",90,"Tronco inclinado ~15° à frente; suba no plano da escápula. RIR 0–1."],
+["Supino inclinado com halteres (30°)",4,"8–12",150,"Desça até alongar o peitoral superior, escápulas retraídas."],
+["Supino reto com barra (ou máquina)",3,"6–10",180,"Controle a descida até o tórax."],
+["Voador na máquina (peck deck)",3,"12–15",90,"Braços alinhados à linha média do peitoral, sem elevar os ombros. Descida de 3 s até o alongamento máximo. RIR 0–1."],
+["Tríceps francês na polia (ou halter)",3,"10–12",120,"Cotovelos para cima, estirando a cabeça longa.",1],
+["Tríceps corda na polia alta",3,"12–15",90,"Abra a corda no fim; cotovelos fixos ao lado do corpo."]]},
+{k:"ter",n:"Ter",t:"Pull",g:"Largura do dorsal, deltoide posterior, bíceps e antebraço.",e:[
+["Puxada alta pegada aberta pronada",4,"8–12",150,"Foco no latíssimo. Estenda totalmente no topo."],
+["Remada curvada com barra (ou cavalinho)",3,"8–10",150,"Tronco a ~45°, puxe em direção ao umbigo."],
+["Pull-down braços estendidos (polia alta)",3,"12–15",90,"Peito aberto, braços quase estendidos."],
+["Peck deck invertido (máquina)",3,"12–15",90,"Pegada neutra (palmas para dentro). Leve os pegadores para trás e para fora, sem esmagar as escápulas."],
+["Rosca direta no banco inclinado (45°)",3,"10–12",90,"Braços atrás da linha do tronco.",1],
+["Rosca inversa com barra W (ou reta)",3,"10–15",90,"Braquiorradial e extensores do antebraço. Punhos firmes."]]},
+{k:"qua",n:"Qua",t:"Legs",g:"Pernas com baixo impacto na tíbia.",a:"Dor anterior na tíbia: panturrilha direta, corrida e agachamento livre seguem suspensos. Faça estes exercícios só se estiverem indolores (máx. 3/10, sem piora no dia seguinte) e procure avaliação médica ou fisioterápica presencial.",e:[
+["Leg press 45° (amplitude confortável)",3,"8–12",180,"Pés na largura dos ombros, posição média/alta. RIR 1–2."],
+["Stiff com barra (ou terra romeno)",3,"8–10",180,"Joelhos semiflexionados fixos; empurre o quadril para trás.",1],
+["Cadeira extensora",3,"12–15",120,"Encosto inclinado para trás. Zero impacto na tíbia.",1],
+["Cadeira flexora (ou mesa flexora)",3,"10–15",120,"A cadeira flexora alonga mais os posteriores.",1],
+["Abdominal infra na barra fixa",3,"10–15",90,"Elevação controlada das pernas."]]},
+{k:"qui",n:"Qui",t:"Upper A",g:"Segundo estímulo de ombros laterais e peitoral, com ângulos diferentes.",e:[
+["Elevação lateral na polia (por trás)",4,"12–15",90,"Polia na altura do punho; tensão máxima no início.",1],
+["Desenvolvimento na máquina (ou Smith)",3,"8–12",150,"Cotovelos ligeiramente à frente da linha dos ombros (~30°). RIR 1–2."],
+["Supino inclinado na barra (ou máquina)",3,"8–12",150,"Foco na porção superior do tórax."],
+["Paralelas (foco peito) ou crucifixo inclinado",2,"10–12",120,"Incline o tronco à frente nas paralelas."],
+["Tríceps testa com barra W (ou polia)",3,"10–12",90,"Leve a barra atrás da linha da cabeça.",1],
+["Flexão de punho com barra (ou halteres)",3,"12–15",90,"Antebraços no banco; deixe a barra rolar até a ponta dos dedos."]]},
+{k:"sex",n:"Sex",t:"Upper B",g:"Fecha a semana: dorsais, deltoides e antebraços.",e:[
+["Barra fixa (ou puxada triângulo)",4,"8–12",150,"Cotovelos em direção ao quadril."],
+["Remada unilateral na máquina articulada",3,"8–12",120,"Peito apoiado, pegada neutra. Solte o ombro à frente no alongamento e puxe o cotovelo rente ao tronco, rumo à cintura.",1],
+["Elevação lateral sentado com halteres",4,"12–15",90,"Sem impulso das pernas; foco no pico de contração."],
+["Peck deck invertido (máquina)",3,"12–15",90,"Segundo estímulo semanal do deltoide posterior. Pegada neutra."],
+["Rosca martelo com halteres",3,"8–12",120,"Pegada neutra pesada."],
+["Extensão de punho com halteres (ou barra)",3,"12–15",90,"Antebraços no banco, palmas para baixo."]]}];
+var S={d:{},w:{}},cur=0,tm=null,KEY="treino-vtaper-v1";
+try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function render(){
+var d=D[cur];
+$("goal").textContent=d.g;
+$("alert").innerHTML=d.a?'<div class="alert"></div>':"";
+if(d.a)$("alert").firstChild.textContent=d.a;
+var h="";
+d.e.forEach(function(x,i){
+var id=d.k+i,dn=S.d[id]||[],all=dn.filter(Boolean).length===x[1];
+h+='<article class="ex'+(all?" done":"")+'"><div class="top"><div><h2 class="name">'+x[0]+(x[5]?'<span class="badge">alongamento</span>':"")+'</h2></div><div class="big">'+x[1]+'×'+x[2]+'<small>séries × reps</small></div></div><p class="tip">'+x[4]+'</p><div class="row">';
+for(var s=0;s<x[1];s++)h+='<button class="set" data-i="'+i+'" data-s="'+s+'" aria-pressed="'+(!!dn[s])+'" aria-label="Série '+(s+1)+'">'+(s+1)+'</button>';
+h+='</div><div class="foot"><button class="rest" data-r="'+x[3]+'" data-n="'+x[0]+'">Descanso '+fmt(x[3])+'</button><label class="kg"><input type="text" inputmode="decimal" data-w="'+id+'" value="'+(S.w[id]||"")+'" placeholder="0" aria-label="Carga em kg"> kg</label></div></article>';
+});
+$("list").innerHTML=h;
+var b=$("tabs").children;for(var j=0;j<b.length;j++)b[j].setAttribute("aria-selected",j===cur);
+}
+function tabs(){
+$("tabs").innerHTML=D.map(function(d,i){return '<button role="tab" data-t="'+i+'">'+d.n+'<small>'+d.t+'</small></button>'}).join("");
+}
+function stop(){clearInterval(tm);tm=null;$("timer").className=""}
+function start(sec,name){
+stop();var end=Date.now()+sec*1000;$("tl").textContent="Descanso: "+name;$("timer").className="on";
+function tick(){var l=Math.max(0,Math.round((end-Date.now())/1000));$("tt").textContent=fmt(l);
+if(l===0){clearInterval(tm);tm=null;$("timer").className="on end";$("tl").textContent="Pode começar a próxima série";try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}
+tick();tm=setInterval(tick,250);
+}
+$("tabs").addEventListener("click",function(e){var t=e.target.closest("[data-t]");if(t){cur=+t.dataset.t;render();window.scrollTo(0,0)}});
+$("list").addEventListener("click",function(e){
+var s=e.target.closest(".set");
+if(s){var id=D[cur].k+s.dataset.i;var a=S.d[id]||[];a[+s.dataset.s]=!a[+s.dataset.s];S.d[id]=a;save();render();return}
+var r=e.target.closest(".rest");if(r)start(+r.dataset.r,r.dataset.n);
+});
+$("list").addEventListener("input",function(e){var w=e.target.dataset.w;if(w){S.w[w]=e.target.value;save()}});
+$("tx").onclick=stop;
+$("reset").onclick=function(){var k=D[cur].k;Object.keys(S.d).forEach(function(i){if(i.indexOf(k)===0)delete S.d[i]});save();render()};
+tabs();
+var wd=new Date().getDay();cur=wd>=1&&wd<=5?wd-1:0;
+render();
+</script>
+</body>
+</html>
